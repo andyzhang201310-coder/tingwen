@@ -102,9 +102,28 @@ export async function checkForUpdate() {
   };
 }
 
+/**
+ * 更新说明是 GitHub Release 里的 Markdown，弹窗里按纯文本展示，
+ * 所以先把标题井号、加粗星号、反引号、引用符号去掉，列表项换成圆点。
+ * 不做完整渲染——只求看起来不像代码。
+ */
+function plainNotes(text) {
+  return String(text || '')
+    .replace(/\r\n/g, '\n')
+    .replace(/^#{1,6}\s*/gm, '')
+    .replace(/^>\s?/gm, '')
+    .replace(/^[-*]\s+/gm, '• ')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/__([^_]+)__/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 /** 更新说明太长时截断，弹窗里不铺满三屏 */
 function trimNotes(text, max = 900) {
-  const s = String(text || '').replace(/\r\n/g, '\n').trim();
+  const s = plainNotes(text);
   if (s.length <= max) return s;
   return `${s.slice(0, max)}…`;
 }
