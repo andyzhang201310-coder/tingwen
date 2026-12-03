@@ -42,6 +42,10 @@ export const DEFAULT_SETTINGS = {
   autoDeleteOld: false,
   autoDeleteDays: 30,
   keepRecycle: true,
+  /* 应用内更新：启动后静默比对 GitHub 最新发行版 */
+  autoUpdateCheck: true,      // 是否自动检查更新
+  updateCheckedAt: 0,         // 上次检查时间戳（毫秒），24 小时内不重复查
+  updateSkipped: '',          // 用户点过「稍后再说」的版本号，不再自动弹
   /* 说话人识别与身份管理 */
   diarEnabled: true,          // 录音结束后自动做说话人分离
   diarEngine: 'auto',         // auto | local | cloud

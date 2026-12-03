@@ -11,6 +11,7 @@ import { createDemoRecording } from './demo.js';
 import { runDiarization } from './speakers.js';
 import { autoRepair } from './repair.js';
 import { setLang, T } from './i18n.js';
+import { autoCheckUpdate } from './update.js';
 
 const app = document.getElementById('app');
 const player = new Player(document.getElementById('global-audio'));
@@ -189,4 +190,10 @@ window.matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', 
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
   }
+
+  /* 启动后延迟 4 秒静默查更新：不在录音/转写最忙的时候抢网络，
+     也不和大模型首屏请求挤在一起。24 小时内的重复启动会直接跳过。 */
+  setTimeout(() => {
+    autoCheckUpdate(ctx.settings).catch(() => {});
+  }, 4000);
 })();

@@ -263,6 +263,16 @@ svg { display: block; }
 .sheet-body { overflow-y: auto; padding: 8px 20px 24px; }
 .sheet-title { font-size: 17px; font-weight: 700; margin: 6px 0 4px; letter-spacing: -0.01em; }
 .sheet-desc { font-size: 13px; color: var(--text-2); line-height: 1.6; margin-bottom: 14px; }
+/* 更新弹窗里的发行说明：长文可滚，保留原始换行 */
+.upd-notes {
+  max-height: 150px; overflow-y: auto; white-space: pre-wrap;
+  font-size: 12.5px; line-height: 1.6; color: var(--text-2);
+  background: var(--surface-2); border-radius: var(--r-md);
+  padding: 10px 12px; margin-bottom: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+.upd-progress { margin-top: 12px; }
+.upd-progress .hint { margin-top: 6px; }
 .sheet-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
 .sheet-action {
   height: 50px; border-radius: var(--r-md);

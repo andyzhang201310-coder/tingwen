@@ -1,5 +1,5 @@
 /* 听文 TingWen · 离线外壳缓存（仅缓存静态资源，不缓存录音数据） */
-const CACHE = 'tingwen-shell-v47';
+const CACHE = 'tingwen-shell-v48';
 const ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const ASSETS = [
   './js/util.js',
   './js/file-export.js',
   './js/version.js',
+  './js/update.js',
   './js/i18n.js',
   './js/icons.js',
   './js/store.js',

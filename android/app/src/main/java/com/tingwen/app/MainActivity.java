@@ -6,6 +6,7 @@ import com.getcapacitor.BridgeActivity;
 import com.tingwen.app.plugins.BailianAsrPlugin;
 import com.tingwen.app.plugins.FileExportPlugin;
 import com.tingwen.app.plugins.RecordingKeepAlivePlugin;
+import com.tingwen.app.plugins.UpdatePlugin;
 
 public class MainActivity extends BridgeActivity {
     @Override
@@ -17,6 +18,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(BailianAsrPlugin.class);
         registerPlugin(RecordingKeepAlivePlugin.class);
         registerPlugin(FileExportPlugin.class);
+        registerPlugin(UpdatePlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

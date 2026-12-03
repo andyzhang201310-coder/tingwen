@@ -9,6 +9,7 @@ import { listModels, normalizeModel } from '../llm.js';
 import { T, locale } from '../i18n.js';
 import { ASR_PROVIDERS, providerById } from '../asr-providers.js';
 import { APP_VERSION } from '../version.js';
+import { manualCheckUpdate } from '../update.js';
 
 const UI_LANGS = () => [
   { label: T('set.langZh'), value: 'zh-CN' },
@@ -199,6 +200,8 @@ export function mountSettings(root, ctx) {
         <div class="section-label">${T('set.groupAdvanced')}</div>
         ${row({ icon: 'waveform', label: T('set.engineDoc'), act: 'about-engine' })}
         ${row({ icon: 'lock', label: T('set.privacy'), act: 'privacy' })}
+        ${row({ icon: 'download', label: T('set.checkUpdate'), value: T('set.checkUpdateValue', { v: APP_VERSION }), act: 'check-update' })}
+        ${toggle({ icon: 'cloud', label: T('set.autoUpdate'), key: 'autoUpdateCheck', sub: s.autoUpdateCheck ? T('set.autoUpdateSub') : T('set.autoUpdateOff') })}
         ${row({ icon: 'info', label: T('set.about'), value: T('set.aboutValue', { v: APP_VERSION }), act: 'about' })}
       </div>
 
@@ -354,6 +357,7 @@ export function mountSettings(root, ctx) {
       });
       return;
     }
+    if (act === 'check-update') { manualCheckUpdate(); return; }
     if (act === 'about') {
       openSheet({
         title: T('set.about'),
@@ -361,7 +365,10 @@ export function mountSettings(root, ctx) {
           <p class="sheet-desc">${T('set.aboutBody2')}</p>
           <p class="sheet-desc">${T('set.aboutBody3')}</p>
           <p class="hint">${T('set.version', { v: APP_VERSION, date: new Date().toLocaleDateString(locale()) })}</p>`,
-        actions: [{ label: T('set.clearAll'), danger: true, icon: 'trash', onClick: clearAll }],
+        actions: [
+          { label: T('set.checkUpdate'), icon: 'download', onClick: manualCheckUpdate },
+          { label: T('set.clearAll'), danger: true, icon: 'trash', onClick: clearAll },
+        ],
       });
       return;
     }
