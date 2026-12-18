@@ -27,7 +27,6 @@ export function mountHome(root, ctx) {
           <button class="tab active" data-tab="all">${T('home.tabAll')}</button>
           <button class="tab" data-tab="folders">${T('home.tabFolders')}</button>
           <button class="tab" data-tab="import-audio">${T('home.tabImportAudio')}</button>
-          <button class="tab" data-tab="import-voice">${T('home.tabImportVoice')}</button>
         </nav>
       </header>
       <div class="scroll" id="homeScroll">
@@ -427,7 +426,7 @@ export function mountHome(root, ctx) {
   $$('.tab', root).forEach((t) => {
     t.addEventListener('click', () => {
       const v = t.dataset.tab;
-      if (v === 'import-audio' || v === 'import-voice') {
+      if (v === 'import-audio') {
         picker.click();
         return;
       }
